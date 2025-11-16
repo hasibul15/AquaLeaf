@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaLeaf – Smart Irrigation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0L12 2.69z"></path></svg>
+        <h1>AquaLeaf</h1>
+    </header>
+
+    <main class="container">
+        <section class="card dashboard">
+            <h2>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                Dashboard
+            </h2>
+            <div class="dashboard-grid">
+                <div class="status-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path><line x1="12" y1="2" x2="12" y2="12"></line></svg>
+                    <h3>Motor Status</h3>
+                    <p id="motor-status" class="status-off">OFF</p>
+                </div>
+                <div class="status-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    <h3>Next Watering</h3>
+                    <p id="next-watering">Not Scheduled</p>
+                </div>
+                <div class="status-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    <h3>Last Watered</h3>
+                    <p id="last-watered">N/A</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card controls">
+            <h2>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                Manual Control
+            </h2>
+            <div class="motor-toggle-container">
+                <p>Turn Water Motor ON/OFF</p>
+                <label class="switch">
+                    <input type="checkbox" id="motor-toggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </section>
+
+        <section class="card schedule">
+            <h2>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M21.27 16.27l-1.42 1.42a2 2 0 0 1-2.83 0l-7.07-7.07a2 2 0 0 1 0-2.83l1.42-1.42a2 2 0 0 1 2.83 0l7.07 7.07a2 2 0 0 1 0 2.83z"></path><path d="M11 5L6 10"></path><path d="M13 19l-5-5"></path></svg>
+                Schedule Watering
+            </h2>
+            <form id="schedule-form">
+                <div class="form-group">
+                    <label for="watering-time">Time</label>
+                    <input type="time" id="watering-time" required>
+                </div>
+                <div class="form-group">
+                    <label for="watering-frequency">Frequency</label>
+                    <select id="watering-frequency">
+                        <option value="daily">Daily</option>
+                        <option value="weekly">Weekly</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="watering-duration">Duration</label>
+                    <div class="duration-input">
+                        <input type="number" id="watering-duration" min="1" placeholder="e.g., 10" required>
+                        <select id="duration-unit">
+                            <option value="seconds">Seconds</option>
+                            <option value="minutes">Minutes</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn">Save Schedule</button>
+            </form>
+        </section>
+    </main>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
